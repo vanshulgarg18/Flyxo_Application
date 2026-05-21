@@ -8,13 +8,13 @@ const Navbar = () => {
   return (
     <nav className="navbar">
       <div className="container navbar-content">
-        <Link to="/" className="navbar-brand">
+        <Link to="/home" className="navbar-brand">
           <Film style={{ display: 'inline', marginRight: '8px' }} />
           FLYXO
         </Link>
         <ul className="navbar-menu">
           <li>
-            <Link to="/" className="navbar-link">
+            <Link to="/home" className="navbar-link">
               <Home size={18} style={{ marginRight: '4px', verticalAlign: 'middle' }} />
               Home
             </Link>
@@ -36,11 +36,21 @@ const Navbar = () => {
                 </li>
               )}
               <li>
-                <button onClick={logout} className="btn btn-outline" style={{ padding: '8px 16px' }}>
-                  <LogOut size={18} style={{ marginRight: '4px', verticalAlign: 'middle' }} />
-                  Logout
-                </button>
-              </li>
+  <button
+    onClick={() => {
+      logout();
+      window.location.href = '/';
+    }}
+    className="btn btn-outline"
+    style={{ padding: '8px 16px' }}
+  >
+    <LogOut
+      size={18}
+      style={{ marginRight: '4px', verticalAlign: 'middle' }}
+    />
+    Logout
+  </button>
+</li>
             </>
           )}
           {!user && (

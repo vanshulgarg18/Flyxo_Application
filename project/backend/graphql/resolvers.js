@@ -173,7 +173,10 @@ adminRevenue: async (args, context) => {
       throw new Error('You must be at least 13 years old to register');
     }
 
-    const user = await User.create(input);
+    const user = await User.create({
+      ...input,
+      role: input.role || 'user'
+    });
     const token = generateToken(user.id);
 
     const userObj = user.toJSON();

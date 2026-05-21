@@ -27,7 +27,7 @@ const Login = () => {
     try {
       await login(formData.email, formData.password);
       toast.success('Login successful!');
-      navigate('/');
+      navigate('/home');
     } catch (error) {
       toast.error(error.message || 'Login failed');
     } finally {

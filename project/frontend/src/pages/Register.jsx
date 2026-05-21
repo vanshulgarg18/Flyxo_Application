@@ -9,7 +9,8 @@ const Register = () => {
     email: '',
     password: '',
     phone: '',
-    age: ''
+    age: '',
+    role: 'user'
   });
   const [loading, setLoading] = useState(false);
 
@@ -33,7 +34,7 @@ const Register = () => {
         age: parseInt(formData.age)
       });
       toast.success('Registration successful!');
-      navigate('/');
+      navigate('/home');
     } catch (error) {
       toast.error(error.message || 'Registration failed');
     } finally {
@@ -91,6 +92,19 @@ const Register = () => {
                 min="13"
                 required
               />
+            </div>
+            <div className="form-group">
+              <label className="form-label">Register As</label>
+              <select
+                name="role"
+                className="form-input"
+                value={formData.role}
+                onChange={handleChange}
+                required
+              >
+                <option value="user">Normal User</option>
+                <option value="admin">Admin</option>
+              </select>
             </div>
             <div className="form-group">
               <label className="form-label">Password</label>

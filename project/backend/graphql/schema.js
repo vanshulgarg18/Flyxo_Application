@@ -107,6 +107,7 @@ const schema = buildSchema(`
     password: String!
     phone: String!
     age: Int!
+    role: String
   }
 
   input LoginInput {
